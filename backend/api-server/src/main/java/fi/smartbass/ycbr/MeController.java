@@ -33,17 +33,17 @@ public class MeController {
         LOGGER.info("getMe() called: {}", auth);
         if (auth instanceof JwtAuthenticationToken jwtAuth) {
             final String email = (String) jwtAuth.getTokenAttributes()
-                .getOrDefault(StandardClaimNames.EMAIL, "");
+                    .getOrDefault(StandardClaimNames.EMAIL, "");
             final List<String> roles = auth.getAuthorities()
-                .stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList();
+                    .stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .toList();
             final String firstname = (String) jwtAuth.getTokenAttributes()
                     .getOrDefault(StandardClaimNames.GIVEN_NAME, "");
             final String lastname = (String) jwtAuth.getTokenAttributes()
                     .getOrDefault(StandardClaimNames.FAMILY_NAME, "");
             final Long exp = Optional.ofNullable(jwtAuth.getTokenAttributes()
-                .get(JwtClaimNames.EXP)).map(expClaim -> {
+                    .get(JwtClaimNames.EXP)).map(expClaim -> {
                 return switch (expClaim) {
                     case Long lexp -> lexp;
                     case Instant iexp -> iexp.getEpochSecond();

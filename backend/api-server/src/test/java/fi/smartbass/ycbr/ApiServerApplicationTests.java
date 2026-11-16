@@ -27,10 +27,12 @@ class ApiServerApplicationTests {
     MockMvcSupport api;
 
 	@Test
+    @DisplayName("Context loads")
 	void contextLoads() {
 	}
 
     @Test
+    @DisplayName("Anonymous user can access /me and gets ANONYMOUS user info")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetMe_thenOk() throws Exception {
         api.get("/me")
@@ -42,6 +44,7 @@ class ApiServerApplicationTests {
     }
 
     @Test
+    @DisplayName("Authorized user can access /me and gets user info from JWT claims")
     @WithJwt("p3t.json")
     void givenRequestIsAuthorized_whenGetMe_thenOk() throws Exception {
         api.get("/me")
@@ -53,6 +56,7 @@ class ApiServerApplicationTests {
     }
 
     @Test
+    @DisplayName("Anonymous user can access /actuator/health/liveness")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetLiveness_thenOk() throws Exception {
         api.get("/actuator/health/liveness")
@@ -60,6 +64,7 @@ class ApiServerApplicationTests {
     }
 
     @Test
+    @DisplayName("Anonymous user can access /actuator/health/readiness")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetReadiness_thenOk() throws Exception {
         api.get("/actuator/health/readiness")
