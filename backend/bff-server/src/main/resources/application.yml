@@ -5,7 +5,8 @@ hostname: localhost
 reverse-proxy-port: 7080
 reverse-proxy-uri: ${scheme}://${hostname}:${reverse-proxy-port}
 authorization-server-prefix: /auth
-issuer: ${reverse-proxy-uri}${authorization-server-prefix}/realms/ycbr
+# issuer: ${scheme}://${hostname}:${reverse-proxy-port}${authorization-server-prefix}/realms/ycbr
+issuer: ${KEYCLOAK_ISSUER}
 client-id: ${KEYCLOAK_CLIENT_ID:ycbr-confidential}
 client-secret: ${KEYCLOAK_CLIENT_SECRET:secret}
 username-claim-json-path: $.preferred_username
