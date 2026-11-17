@@ -1,5 +1,5 @@
 {
-	"iss":  "http://localhost:7080/auth/realms/ycbr",
+	"iss":  "http://localhost/auth/realms/ycbr",
 	"sub": "123-456-789",
 	"preferred_username": "kalle",
 	"email": "kalle@yachtcl.ub",
