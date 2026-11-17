@@ -50,11 +50,11 @@ services:
 
   keycloak:
     container_name: ycbr.auth
-    image: quay.io/keycloak/keycloak:25.0.1
+    image: quay.io/keycloak/keycloak:26.8
     command:
     - start-dev
     - --import-realm
-    - --features=login2
+#    - --features=login2
     ports:
     - 8080:8080
     - 8443:8443
