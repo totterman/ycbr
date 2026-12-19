@@ -38,7 +38,7 @@ services:
       interval: 30s
       timeout: 60s
       retries: 5
-      start_period: 80s
+      start_period: 10s
     volumes:
     - ./db-data/:/var/lib/postgresql
 #    - ${PWD}/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -83,10 +83,11 @@ services:
     - "host.docker.internal:host-gateway"
     - "LOCALHOST_NAME:host-gateway"
     healthcheck:
-      test: ['CMD-SHELL', '[ -f /tmp/HealthCheck.java ] || echo "public class HealthCheck { public static void main(String[] args) throws java.lang.Throwable { System.exit(java.net.HttpURLConnection.HTTP_OK == ((java.net.HttpURLConnection)new java.net.URL(args[0]).openConnection()).getResponseCode() ? 0 : 1); } }" > /tmp/HealthCheck.java && java /tmp/HealthCheck.java https://LOCALHOST_NAME:9000/auth/health/live']
+      test: ['CMD-SHELL', '[ -f /tmp/HealthCheck.java ] || echo "public class HealthCheck { public static void main(String[] args) throws java.lang.Throwable { System.exit(java.net.HttpURLConnection.HTTP_OK == ((java.net.HttpURLConnection)java.net.URI.create(args[0]).toURL().openConnection()).getResponseCode() ? 0 : 1); } }" > /tmp/HealthCheck.java && java /tmp/HealthCheck.java https://LOCALHOST_NAME:9000/auth/health/live']
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 5
+      start_period: 30s
     networks:
       - backend
 
