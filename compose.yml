@@ -8,7 +8,7 @@ services:
       - ./certs/key.pem:/etc/nginx/ssl/keyfile.pem
     ports:
       - ${REVERSE_PROXY_PORT}:${REVERSE_PROXY_PORT}
-    mem_limit: 64m
+    mem_limit: 16m
     extra_hosts:
       - "host.docker.internal:host-gateway"
       - "LOCALHOST_NAME:host-gateway"
@@ -26,7 +26,7 @@ services:
     restart: always
     ports:
       - 5432:5432
-    mem_limit: 64m
+    mem_limit: 128m
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -63,7 +63,7 @@ services:
       - ./keycloak/import/:/opt/keycloak/data/import/
       - ./certs/cert.pem:/opt/keycloak/conf/certfile.pem
       - ./certs/key.pem:/opt/keycloak/conf/keyfile.pem
-    mem_limit: 1280m
+    mem_limit: 1024m
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
@@ -97,7 +97,7 @@ services:
     volumes:
       - ./certs/cert.pem:/etc/nginx/ssl/certfile.pem
       - ./certs/key.pem:/etc/nginx/ssl/keyfile.pem
-    mem_limit: 64m
+    mem_limit: 16m
     ports:
 #      - 7084:80
       - 7084:443
@@ -142,7 +142,7 @@ services:
     image: ycbr/bff-server
     ports:
     - 7081:7081
-    mem_limit: 1024m
+    mem_limit: 640m
     volumes:
       - ./certs/cert.pem:/opt/certfile.pem
       - ./certs/key.pem:/opt/keyfile.pem
@@ -163,33 +163,14 @@ services:
     networks:
       - backend
 
-  prometheus:
-    image: prom/prometheus
-    container_name: prometheus
-    command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-    ports:
-      - 9090:9090
-    mem_limit: 64m
-    restart: unless-stopped
-    volumes:
-      - ./monitoring/prometheus:/etc/prometheus
-      - ./monitoring/prometheus/prom_data:/prometheus
-    networks:
-      - backend
-
   grafana:
-    image: grafana/grafana
-    container_name: grafana
+    container_name: ycbr.grafana
+    image: 'grafana/otel-lgtm:latest'
     ports:
       - 3000:3000
-    mem_limit: 64m
-    restart: unless-stopped
-    environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=grafana
-    volumes:
-      - ./monitoring/grafana:/etc/grafana/provisioning/datasources
+      - 4317:4317
+      - 4318:4318
+    mem_limit: 1028m
     networks:
       - backend
 

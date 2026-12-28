@@ -1,5 +1,6 @@
 package fi.smartbass.ycbr.register;
 
+import io.micrometer.observation.annotation.Observed;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -20,21 +21,25 @@ public class BoatService {
         this.boatRepository = boatRepository;
     }
 
+    @Observed(name = "boat.getAllBoats", contextualName = "Get all boats")
     @Transactional(readOnly = true)
     public Iterable<BoatDto> getAllBoats() {
         return mapper.toDTOs(boatRepository.findAll());
     }
 
+    @Observed(name = "boat.getBoatByBoatId", contextualName = "Get boat by boat ID")
     @Transactional(readOnly = true, isolation = Isolation.SERIALIZABLE)
     public BoatDto getBoatByBoatId(UUID boatId) {
         return mapper.toDTO(boatRepository.findByBoatId(boatId).orElseThrow(() -> new BoatNotFoundException(boatId)));
     }
 
+    @Observed(name = "boat.getBoatsByOwner", contextualName = "Get boats by owner")
     @Transactional(readOnly = true, isolation = Isolation.SERIALIZABLE)
     public Iterable<BoatDto> getBoatsByOwner(String owner) {
         return mapper.toDTOs(boatRepository.findByOwner(owner));
     }
 
+    @Observed(name = "boat.create", contextualName = "Create boat")
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     public BoatDto create(BoatDto dto) {
         if (dto.boatId() != null && boatRepository.existsByBoatId(dto.boatId())) {
@@ -44,11 +49,13 @@ public class BoatService {
         return mapper.toDTO(boatRepository.save(mapper.toEntity(dto)));
     }
 
+    @Observed(name = "boat.create", contextualName = "Create boat")
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     public BoatDto create(NewBoatDto dto) {
         return mapper.toDTO(boatRepository.save(mapper.toEntity(dto)));
     }
 
+    @Observed(name = "boat.delete", contextualName = "Delete boat")
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     public void delete(UUID boatId) {
         if (!boatRepository.existsByBoatId(boatId)) {
@@ -57,6 +64,7 @@ public class BoatService {
         boatRepository.deleteByBoatId(boatId);
     }
 
+    @Observed(name = "boat.upsert", contextualName = "Upsert boat")
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     public BoatDto upsert(UUID boatId, BoatDto dto) {
         if (boatId != null && !boatId.equals(dto.boatId())) {

@@ -56,23 +56,23 @@ class ApiServerApplicationTests {
     }
 
     @Test
-    @DisplayName("Anonymous user can access /actuator/health/liveness")
+    @DisplayName("Anonymous user can not access /actuator/health/liveness")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetLiveness_thenOk() throws Exception {
         api.get("/actuator/health/liveness")
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
-    @DisplayName("Anonymous user can access /actuator/health/readiness")
+    @DisplayName("Anonymous user can not access /actuator/health/readiness")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetReadiness_thenOk() throws Exception {
         api.get("/actuator/health/readiness")
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
-    @DisplayName("Anonymous user cannot access /actuator/metrics")
+    @DisplayName("Anonymous user can not access /actuator/metrics")
     @WithAnonymousUser
     void givenRequestIsAnonymous_whenGetMetrics_thenUnauthorized() throws Exception {
         api.get("/actuator/metrics")
@@ -80,12 +80,11 @@ class ApiServerApplicationTests {
     }
 
     @Test
-    @DisplayName("Admin user can access /actuator/metrics")
+    @DisplayName("Admin user can not access /actuator/metrics")
     @WithMockAuthentication(authorities = {"ROLE_ADMIN"})
     void givenRequestIsAdmin_whenGetMetrics_thenOk() throws Exception {
         api.get("/actuator/metrics")
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.names").isArray());
+                .andExpect(status().isNotFound());
     }
 
 }

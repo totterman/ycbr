@@ -29,12 +29,12 @@ ext {
     set('mapstructVersion', '1.6.3')
     set('openApiVersion', '3.2.0')
     set('springCloudVersion', "2025.1.4")
-    set('springAddonsVersion', "9.6.0")
+    set('springAddonsVersion', "9.7.1")
     set('testcontainersVersion', "2.0.5")
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
 	implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
@@ -49,7 +49,7 @@ dependencies {
     implementation "com.c4-soft.springaddons:spring-addons-starter-oidc:${springAddonsVersion}"
     implementation "org.mapstruct:mapstruct:${mapstructVersion}"
     implementation 'org.liquibase:liquibase-core'
-    implementation 'io.micrometer:micrometer-registry-prometheus'
+    // implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${openApiVersion}"
     implementation platform("org.testcontainers:testcontainers-bom:${testcontainersVersion}")
 
@@ -67,6 +67,7 @@ dependencies {
     testImplementation "com.c4-soft.springaddons:spring-addons-starter-oidc-test:${springAddonsVersion}"
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
     testImplementation 'org.testcontainers:testcontainers-postgresql'
+    testImplementation 'org.testcontainers:testcontainers-grafana'
 }
 
 dependencyManagement {

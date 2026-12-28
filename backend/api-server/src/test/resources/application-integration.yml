@@ -4,3 +4,8 @@ spring:
     username: scott
     password: tiger
     database: ycbr-it
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false

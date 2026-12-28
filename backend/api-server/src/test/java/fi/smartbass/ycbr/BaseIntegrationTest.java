@@ -10,6 +10,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import org.testcontainers.grafana.LgtmStackContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -24,11 +25,16 @@ public abstract class BaseIntegrationTest {
     @ServiceConnection
     public static final PostgreSQLContainer postgres;
 
+    @ServiceConnection
+    public static final LgtmStackContainer grafana;
+
     public ObjectMapper om = new ObjectMapper().registerModule(new JavaTimeModule());
 
     static  {
         postgres = new PostgreSQLContainer("postgres:18-alpine");
         postgres.start();
+        grafana = new LgtmStackContainer("grafana/otel-lgtm");
+        grafana.start();
     }
 
 

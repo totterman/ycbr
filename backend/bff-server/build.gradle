@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'fi.smartbass.ycbr'
-version = '0.0.1-SNAPSHOT'
+version = '0.1.1-SNAPSHOT'
 description = 'YCBR Backend For Frontend'
 
 java {
@@ -26,12 +26,12 @@ repositories {
 }
 
 ext {
-	set('springAddonsVersion', "9.6.0")
+	set('springAddonsVersion', "9.7.1")
     set('springCloudVersion', "2025.1.4")
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
     implementation 'org.springframework.boot:spring-boot-starter-cache'
 	// implementation 'org.springframework.boot:spring-boot-starter-webflux'
 	implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
@@ -41,7 +41,7 @@ dependencies {
 
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
-//	testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
+	// testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.boot:spring-boot-webflux-test'
 //	testImplementation 'org.springframework.boot:spring-boot-webtestclient'

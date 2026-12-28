@@ -22,6 +22,8 @@ server:
     enabled: false
 
 spring:
+  application:
+    name: bff
   cloud:
     gateway:
       server:
@@ -100,29 +102,24 @@ com:
             - /login-options
             - /error
             - /openapi/**
-            - /actuator/info
-            - /actuator/health
-            - /actuator/health/readiness
-            - /actuator/health/liveness
-            - /actuator/prometheus
 
 management:
-  endpoint:
-    health:
-      probes:
-        enabled: true
-        show-details: always
-      prometheus:
-        enabled: true
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics,prometheus
-  health:
-    livenessstate:
-      enabled: true
-    readinessstate:
-      enabled: true
+  otlp:
+    metrics:
+      export:
+        url: http://${hostname}:4318/v1/metrics
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://${hostname}:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://${hostname}:4318/v1/logs
+  tracing:
+    sampling:
+      probability: 1.0
 
 logging:
   level:
